@@ -40,25 +40,55 @@ export const puzzles = [
 ];
 // Add future quizzes here using YYYY-MM-DD UTC keys and the ranked helper above.
 export const datedPuzzles = new Map([
-    ['2026-11-26', {
-    id: 'highest-paid-rugby-2026-11-26',
-    question: 'The Current Top 10 Highest Paid Rugby Players in the World',
-    context: 'Based on RugbyLAD’s reported annual salary ranking, published 6 August 2026. Salaries are estimates; tied salaries follow the source’s order.',
-    source: 'https://rugbylad.ie/top-10-highest-paid-rugby-players/',
+  ['2026-11-30', {
+    id: 'jordie-barrett-leinster-teammates-2026-11-30',
+    question: 'Players with the most appearances alongside Jordie Barrett for Leinster',
+    context: 'Congratulations to Jordie Barrett for being named World Rugby Player of the Year\n\nRanked by appearances in the same match, including substitute appearances. Ties are broken by matches both players started, then by the teammate’s total starts in matches Barrett played. Covers Barrett’s 15 Leinster appearances in 2024–25.',
+    source: 'https://all.rugby/player/jordie-barrett',
     choices: worldCupPlayers,
-    showDetails: true,
+    unit: 'appearances',
     answers: [
-      ['Antoine Dupont', 'Toulouse / France'],
-      ['Finn Russell', 'Bath / Scotland'],
-      ['Romain Ntamack', 'Toulouse / France'],
-      ['Damian de Allende', 'Saitama Wild Knights / South Africa'],
-      ['Maro Itoje', 'Saracens / England'],
-      ['Malcolm Marx', 'Kubota Spears / South Africa'],
-      ['Eben Etzebeth', 'Hollywoodbets Sharks / South Africa'],
-      ['Pieter-Steph du Toit', 'Toyota Verblitz / South Africa'],
-      ['Jesse Kriel', 'Canon Eagles / South Africa'],
-      ['Handré Pollard', 'Vodacom Bulls / South Africa'],
-    ],
+      [
+            "RG Snyman",
+            14
+      ],
+      [
+            "Rabah Slimani",
+            14
+      ],
+      [
+            "Jack Conan",
+            13
+      ],
+      [
+            "Max Deegan",
+            13
+      ],
+      [
+            "Luke McGrath",
+            13
+      ],
+      [
+            "Sam Prendergast",
+            12
+      ],
+      [
+            "Andrew Porter",
+            12
+      ],
+      [
+            "Ross Byrne",
+            12
+      ],
+      [
+            "Jimmy O'Brien",
+            11
+      ],
+      [
+            "Joe McCarthy",
+            11
+      ]
+]
   }],
   ['2026-11-25', {
     id: 'world-rankings-11-20-2026-11-25',
