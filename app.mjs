@@ -86,13 +86,17 @@ function render(animatedRank = -1) {
     return row;
   }));
   const ended = finished(game);
-  $('guess-form').hidden = ended;
-  $('result').hidden = !ended;
-  $('result-archive').hidden = !ended || !canReplay();
+  $('guess-form').hidden = ended || puzzle.unavailable;
+  $('result').hidden = !ended && !puzzle.unavailable;
+  $('result-archive').hidden = (!ended && !puzzle.unavailable) || !canReplay();
+  document.querySelector('.scoreboard').hidden = Boolean(puzzle.unavailable);
+  board.hidden = Boolean(puzzle.unavailable);
   $('result-title').textContent = score === 10 ? 'Perfect ten!' : 'Full time · '+score+'/10';
-  $('reveal').hidden = game.revealed || score === 10;
-  $('source').hidden = !game.revealed && score !== 10;
-  $('source').href = puzzle.source;
+  $('result-title').hidden = Boolean(puzzle.unavailable);
+  $('share').hidden = Boolean(puzzle.unavailable);
+  $('reveal').hidden = puzzle.unavailable || game.revealed || score === 10;
+  $('source').hidden = puzzle.unavailable || (!game.revealed && score !== 10);
+  $('source').href = puzzle.source ?? '#';
   if (ended) closeSuggestions();
   if ($('stats').open) renderStats();
 }
@@ -108,9 +112,9 @@ function showPuzzle(date,state) {
   game = state;
   $('edition').textContent = (replayDay === undefined ? 'Daily quiz' : 'Archive replay')+'  /  '+dateFormat.format(date*dayLength);
   $('return-daily').hidden = replayDay === undefined;
-  input.placeholder = puzzle.choiceType === 'clubs' ? 'Enter a club name' : puzzle.choices ? 'Enter a player name' : 'Enter a team name';
+  input.placeholder = puzzle.choiceType === 'clubs' ? 'Enter a club name' : puzzle.choiceType === 'countries' ? 'Enter a country name' : puzzle.choices ? 'Enter a player name' : 'Enter a team name';
   $('question').textContent = puzzle.question;
-  $('context').textContent = puzzle.context+(puzzle.choices ? '' : ' · Ties, including the cutoff, go alphabetically');
+  $('context').textContent = puzzle.context+(puzzle.choices || puzzle.unavailable ? '' : ' · Ties, including the cutoff, go alphabetically');
   $('share-copy').hidden = true;
   $('share-status').textContent = '';
   input.value = '';
@@ -156,7 +160,7 @@ async function guess(text) {
   if (outcome.kind === 'empty') return;
   if (outcome.kind === 'finished') { render(); return; }
   if (outcome.kind === 'unknown') {
-    feedback.textContent = puzzle.choiceType === 'clubs' ? 'Choose a club from the list.' : puzzle.choices ? 'Choose a player from the list.' : 'Choose a country or rugby team from the list.';
+    feedback.textContent = puzzle.choiceType === 'clubs' ? 'Choose a club from the list.' : puzzle.choiceType === 'countries' ? 'Choose a country from the list.' : puzzle.choices ? 'Choose a player from the list.' : 'Choose a country or rugby team from the list.';
     return;
   }
   busy = true;
@@ -293,7 +297,7 @@ function tick() {
   $('countdown').textContent = 'Next puzzle in '+clock+' · midnight UTC';
 }
 function canReplay() {
-  return utcDay() > launchDay && finished(load(storageKey+utcDay()));
+  return utcDay() > launchDay && (puzzleFor(utcDay()).unavailable || finished(load(storageKey+utcDay())));
 }
 function monthStart(value,offset = 0) {
   const date = new Date(value*dayLength);
@@ -319,7 +323,7 @@ function renderCalendar() {
     button.type = 'button';
     button.textContent = date-month+1;
     button.setAttribute('aria-label',dateFormat.format(date*dayLength));
-    button.disabled = date < launchDay || date >= today;
+    button.disabled = date < launchDay || date >= today || puzzleFor(date).unavailable;
     button.addEventListener('click',()=>{
       replayDay = date;
       $('archive').close();

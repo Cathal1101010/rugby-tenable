@@ -1,13 +1,25 @@
 import {datedPuzzles, puzzles} from './data.mjs';
 import {aliases, teams} from './places.mjs';
+import {reserveStart, reservePuzzles} from './reserve.mjs';
 export const dayLength = 86400000;
 const startDay = Math.floor(Date.UTC(2026,10,13) / dayLength);
 export const storageKey = 'rugby-tenable:v1:';
 export const utcDay = (time = Date.now()) => Math.floor(time / dayLength);
 export const dateLabel = day => new Date(day * dayLength).toISOString().slice(0,10);
 export const puzzleFor = day => {
+  const custom = datedPuzzles.get(dateLabel(day));
+  if (custom) return custom;
+  const reserveDay = Math.floor(reserveStart / dayLength);
+  if (day >= reserveDay) {
+    return reservePuzzles[day-reserveDay] ?? {
+      id:'no-puzzle-'+dateLabel(day), unavailable:true,
+      question:'The next quiz is being prepared',
+      context:'Please check back later. You can still play previous quizzes in the archive.',
+      answers:[],
+    };
+  }
   const index = ((day - startDay) % puzzles.length + puzzles.length) % puzzles.length;
-  return datedPuzzles.get(dateLabel(day)) ?? puzzles[index];
+  return puzzles[index];
 };
 export const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const names = new Map(teams.map(team => [normalize(team), team]));
@@ -30,6 +42,7 @@ export function resolveGuess(text, options, highlighted = -1) {
 export const newGame = () => ({correct:[], wrong:[], revealed:false});
 export const finished = game => game.correct.length === 10 || game.wrong.length === 3;
 export function submit(game,puzzle,text) {
+  if (puzzle.unavailable) return {kind:'finished',game};
   if (finished(game)) return {kind:'finished',game};
   if (!normalize(text)) return {kind:'empty',game};
   const team = identify(text,puzzle);
