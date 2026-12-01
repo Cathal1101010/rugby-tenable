@@ -40,6 +40,56 @@ export const puzzles = [
 ];
 // Add future quizzes here using YYYY-MM-DD UTC keys and the ranked helper above.
 export const datedPuzzles = new Map([
+  ['2026-12-01', {
+    id: 'leinster-all-time-tries-2026-12-01',
+    question: "Leinster’s Top 10 Tryscorers of All Time",
+    context: 'Ranked by total Leinster tries. Players level on tries are ordered by fewest Leinster appearances.',
+    source: 'https://en.wikipedia.org/wiki/Leinster_Rugby#Individual_records',
+    choices: worldCupPlayers,
+    unit: 'tries',
+    answers: [
+      [
+            "James Lowe",
+            71
+      ],
+      [
+            "Shane Horgan",
+            69
+      ],
+      [
+            "Brian O'Driscoll",
+            61
+      ],
+      [
+            "Gordon D'Arcy",
+            60
+      ],
+      [
+            "Denis Hickie",
+            56
+      ],
+      [
+            "Luke McGrath",
+            56
+      ],
+      [
+            "Dave Kearney",
+            55
+      ],
+      [
+            "Dan Sheehan",
+            53
+      ],
+      [
+            "Jordan Larmour",
+            52
+      ],
+      [
+            "Garry Ringrose",
+            48
+      ]
+]
+  }],
   ['2026-11-30', {
     id: 'jordie-barrett-leinster-teammates-2026-11-30',
     question: 'Players with the most appearances alongside Jordie Barrett for Leinster',

@@ -8,6 +8,7 @@
 // https://en.wikipedia.org/wiki/2026_Nations_Championship_Northern_Hemisphere_Series
 // Expanded with capped Ireland internationals from 2010 onwards.
 // https://en.wikipedia.org/wiki/List_of_Ireland_national_rugby_union_players
+// Also includes Leinster all-time top-ten try scorers.
 export const worldCupPlayers = [
   "Aaron Carpenter",
   "Aaron Cruden",
@@ -461,6 +462,7 @@ export const worldCupPlayers = [
   "Demba Bamba",
   "Demur Tapladze",
   "Denis Antonov",
+  "Denis Hickie",
   "Denis Leamy",
   "Denis Simplikevich",
   "Deon Fourie",
@@ -1858,6 +1860,7 @@ export const worldCupPlayers = [
   "Shalva Mamukashvili",
   "Shalva Sutiashvili",
   "Shane Daly",
+  "Shane Horgan",
   "Shane Jennings",
   "Shane O'Leary",
   "Shane Williams",
