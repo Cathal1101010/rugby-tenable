@@ -1,3 +1,4 @@
+import {clubs, clubAliases} from './clubs.mjs';
 import {teams, aliases as countryAliases} from './places.mjs';
 import {worldCupPlayers} from './players.mjs';
 
@@ -40,6 +41,58 @@ export const puzzles = [
 ];
 // Add future quizzes here using YYYY-MM-DD UTC keys and the ranked helper above.
 export const datedPuzzles = new Map([
+  ['2026-12-02', {
+    id: 'recent-distinct-champions-cup-winners-2026-12-02',
+    question: 'The 10 most recent winners of the European Rugby Champions Cup',
+    context: 'Each club appears once, ordered by its most recent title. Includes the Heineken Cup era. The year shown is the year of the winning final.',
+    source: 'https://historical-stats.epcrugby.com/champions-cup/history/roll-of-honour/',
+    choiceType: 'clubs',
+    choices: clubs,
+    aliases: clubAliases,
+    showDetails: true,
+    answers: [
+      [
+            "Bordeaux Bègles",
+            2026
+      ],
+      [
+            "Toulouse",
+            2024
+      ],
+      [
+            "La Rochelle",
+            2023
+      ],
+      [
+            "Exeter Chiefs",
+            2020
+      ],
+      [
+            "Saracens",
+            2019
+      ],
+      [
+            "Leinster",
+            2018
+      ],
+      [
+            "Toulon",
+            2015
+      ],
+      [
+            "Munster",
+            2008
+      ],
+      [
+            "Wasps",
+            2007
+      ],
+      [
+            "Leicester Tigers",
+            2002
+      ]
+]
+  }],
   ['2026-12-01', {
     id: 'leinster-all-time-tries-2026-12-01',
     question: "Leinster’s Top 10 Tryscorers of All Time",

@@ -19,7 +19,10 @@ export function identify(text, puzzle) {
 export function suggestions(text, puzzle) {
   const query = normalize(text);
   if (query.replace(/[^a-z]/g,'').length < 2) return [];
-  return (puzzle?.choices ?? teams).filter(team => normalize(team).includes(query));
+  const options = puzzle?.choices ?? teams;
+  if (puzzle?.choiceType !== 'clubs') return options.filter(team => normalize(team).includes(query));
+  const aliasMatches = new Set(Object.entries(puzzle.aliases ?? {}).filter(([alias])=>alias.includes(query)).map(([,name])=>name));
+  return options.filter(team=>normalize(team).includes(query) || aliasMatches.has(team));
 }
 export function resolveGuess(text, options, highlighted = -1) {
   return options[highlighted] ?? options[0] ?? text;

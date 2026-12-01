@@ -108,6 +108,7 @@ function showPuzzle(date,state) {
   game = state;
   $('edition').textContent = (replayDay === undefined ? 'Daily quiz' : 'Archive replay')+'  /  '+dateFormat.format(date*dayLength);
   $('return-daily').hidden = replayDay === undefined;
+  input.placeholder = puzzle.choiceType === 'clubs' ? 'Enter a club name' : puzzle.choices ? 'Enter a player name' : 'Enter a team name';
   $('question').textContent = puzzle.question;
   $('context').textContent = puzzle.context+(puzzle.choices ? '' : ' · Ties, including the cutoff, go alphabetically');
   $('share-copy').hidden = true;
@@ -155,7 +156,7 @@ async function guess(text) {
   if (outcome.kind === 'empty') return;
   if (outcome.kind === 'finished') { render(); return; }
   if (outcome.kind === 'unknown') {
-    feedback.textContent = puzzle.choices ? 'Choose a player from the list.' : 'Choose a country or rugby team from the list.';
+    feedback.textContent = puzzle.choiceType === 'clubs' ? 'Choose a club from the list.' : puzzle.choices ? 'Choose a player from the list.' : 'Choose a country or rugby team from the list.';
     return;
   }
   busy = true;
